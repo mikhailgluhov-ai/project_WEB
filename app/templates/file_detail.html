@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ file.title }} - Школьный архив{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h4>{{ file.title }}</h4>
+    </div>
+    <div class="card-body">
+        <p><strong>Описание:</strong></p>
+        <p>{{ file.description or 'Нет описания' }}</p>
+        
+        <hr>
+        
+        <p><strong>Владелец:</strong> {{ file.owner.username }}</p>
+        <p><strong>Дата загрузки:</strong> {{ file.upload_date.strftime('%d.%m.%Y %H:%M') }}</p>
+        <p><strong>Размер:</strong> {{ (file.file_size / 1024)|round(2) }} KB</p>
+        <p><strong>Скачиваний:</strong> {{ file.download_count }}</p>
+        
+        <hr>
+        
+        <a href="{{ url_for('main.download_file', file_id=file.id) }}" class="btn btn-success">
+            <i class="bi bi-download"></i> Скачать
+        </a>
+        <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Назад
+        </a>
+    </div>
+</div>
+{% endblock %}
